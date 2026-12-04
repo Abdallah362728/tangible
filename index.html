@@ -8,9 +8,7 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Tangible">
-<meta name="description" content="Tangible: photograph a textbook page, print the object for tomorrow's class. Prototype.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
@@ -105,7 +103,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-off
 <h2>Reading contour lines</h2>
 <button class="primary" id="homeCam"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h3l1.5-2h5L14 6h3v10H3z" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="10" cy="11" r="3" fill="none" stroke="#fff" stroke-width="1.8"/></svg>Photograph a page</button>
 </div>
-<div class="quick"><button id="qDesc">Describe it<small>“volcano, grade 6”</small></button><button data-tab="lib">From the library<small>1,240 ready objects</small></button></div>
+<div class="quick"><button id="qDesc">Describe it<small>“Seifert surface”, “z = sin x”</small></button><button data-tab="lib">From the library<small>1,240 ready objects</small></button></div>
 <div class="sec"><h3>Printers</h3><button data-tab="prn">See all</button></div>
 <div id="homePrn"></div>
 <div class="sec"><h3>My recent objects</h3><button data-tab="obj">See all</button></div>
@@ -124,6 +122,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-off
 .row .ic{width:52px;height:52px;border-radius:14px;background:var(--soft);display:grid;place-items:center;flex:none}
 .row b{display:block;font-size:15px;line-height:1.3}.row small{color:var(--muted);font-size:13px}
 .row .tag{margin-left:auto}
+.row[data-n]{cursor:pointer}
 .empty{color:var(--muted);padding:20px 0;text-align:center}
 .comm{border-radius:18px;background:var(--ink);color:var(--bg);padding:14px 16px;margin-bottom:12px}.comm>b{font:700 16px 'Inter Tight',Inter,sans-serif}.comm>small{display:block;opacity:.7;font-size:12px;margin-top:8px}.cn{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px}.cn strong{display:block;font:700 24px 'Inter Tight',Inter,sans-serif}.cn small{opacity:.7;font-size:12px}
 .oc.nw{border:2px solid var(--or)}
@@ -213,6 +212,33 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-off
 </ul>
 </section>
 
+
+<style>
+.dlead{color:var(--muted);font-size:15px;margin:4px 0 14px}
+.dbox{position:relative}.dbox textarea{width:100%;font:16px/1.45 Inter,Arial,sans-serif;border:1px solid var(--line);border-radius:18px;padding:14px 66px 14px 14px;background:var(--soft);color:var(--ink);resize:none;min-height:118px}
+.dbox textarea:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.dbox .mic{position:absolute;right:10px;bottom:12px;width:48px;height:48px}
+.dex{display:flex;flex-direction:column;gap:8px}.dex button{justify-content:flex-start;text-align:left;border-radius:16px;padding:6px 12px 6px 8px;min-height:54px;font-weight:500;font-size:14px;line-height:1.3;background:var(--bg)}
+.dex span{width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none}
+.dmsg{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:14px;margin:14px 0 0}
+#dGo{width:100%;margin-top:16px;min-height:52px;font-size:16px}
+.pcard{position:absolute;inset:0;background:linear-gradient(150deg,#1b2030,#2b2540 60%,#43282a);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:26px;gap:10px;overflow:hidden}
+.pcard small{color:#ffb38f;font-weight:600;font-size:13px;position:relative}.pcard p{font:600 21px/1.3 "Inter Tight",Inter,sans-serif;margin:0;position:relative}
+.pgrid{position:absolute;inset:-40%;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px;transform:perspective(300px) rotateX(55deg);animation:pg 6s linear infinite}
+@keyframes pg{to{background-position:0 22px,22px 0}}
+.ilnk{background:none;border:0;padding:0;min-height:0;color:var(--or);font-weight:600;font-size:inherit;display:inline}
+</style>
+<section class="scr flow" id="f-desc">
+<div class="hd"><button class="back" data-back aria-label="Back">‹</button><h2>Describe it</h2><span class="ghost"></span></div>
+<p class="dlead">No page to photograph? Describe the object in your own words. Tangible designs it and gets it ready to print.</p>
+<div class="dbox"><textarea id="dT" rows="4" aria-label="Describe the object you need" placeholder="e.g. Seifert surface of a trefoil knot, for my Grade 12 maths class"></textarea>
+<button class="mic" id="dMic" aria-label="Speak instead of typing"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div>
+<p class="dmsg" id="dMsg" hidden></p>
+<button class="primary" id="dGo">Create the model</button>
+<div class="sec"><h3>Try one</h3></div>
+<div class="dex" id="dEx"></div>
+<p class="demo">Prototype: understands maths surfaces (z = …), knots, Seifert surfaces, the Möbius strip, an enzyme example and every library model.</p>
+</section>
 
 <style>
 .v3{position:relative;height:270px;border-radius:22px;background:radial-gradient(circle at 50% 40%,#fbfcfd,var(--soft));overflow:hidden;touch-action:none}
@@ -318,7 +344,13 @@ cell:'<rect x="8" y="12" width="54" height="46" rx="8" fill="#8ccf7e"/><rect x="
 alps:'<path d="M4 58 22 26l10 14 12-24 22 42z" fill="#6c8f5e"/><path d="M44 16l6 12-6-4-5 4z" fill="#fff"/><path d="M22 26l5 9-5-3-4 3z" fill="#fff"/>',
 volc:'<path d="M6 60 28 22h14l22 38z" fill="#7a5a48"/><path d="M28 22h14l-4 8h-6z" fill="#e8501f"/><path d="M33 20c-2-6 2-10 0-14M38 20c2-5-1-9 1-13" stroke="#9aa3b2" stroke-width="3" fill="none"/>',
 heart:'<path d="M35 60C10 42 8 26 18 18c8-6 15-2 17 4 2-6 9-10 17-4 10 8 8 24-17 42z" fill="#e5484d"/><path d="M35 22v36" stroke="#b3262d" stroke-width="2"/>',
-gear:'<circle cx="35" cy="35" r="18" fill="none" stroke="#5a6270" stroke-width="9" stroke-dasharray="7 5"/><circle cx="35" cy="35" r="12" fill="#9aa3b2"/>'};
+gear:'<circle cx="35" cy="35" r="18" fill="none" stroke="#5a6270" stroke-width="9" stroke-dasharray="7 5"/><circle cx="35" cy="35" r="12" fill="#9aa3b2"/>',
+seif:'<ellipse cx="35" cy="25" rx="23" ry="9" fill="#1f9d55"/><ellipse cx="35" cy="45" rx="23" ry="9" fill="#2bb866"/><path d="M13 27c-6 8 2 12 5 15M57 27c6 8-2 12-5 15M35 33v4" stroke="#14753e" stroke-width="5" fill="none" stroke-linecap="round"/>',
+prot:'<path d="M14 40c-4-14 8-26 20-22 6-10 22-6 22 6 10 4 8 20-2 22 0 10-14 14-20 8-10 6-24-2-20-14z" fill="#2e9f43"/><circle cx="30" cy="30" r="3" fill="#1d7a32"/><circle cx="44" cy="40" r="4" fill="#1d7a32"/><rect x="8" y="58" width="22" height="6" rx="3" fill="#d9d5c8"/><rect x="27" y="58" width="7" height="6" rx="2" fill="#f07a2a"/>',
+surf:'<path d="M6 46c10-6 14-24 29-24s19 18 29 24L35 62z" fill="#b8951c"/><path d="M6 46 35 62l29-16" fill="none" stroke="#6d8f22" stroke-width="3"/><path d="M20 36c5 6 25 6 30 0" stroke="#93391a" stroke-width="2" fill="none"/>',
+knot:'<path d="M35 10c11 0 15 15 7 25s-25 16-29 5 9-16 22-16 27 5 23 16-21 5-29-5-4-25 6-25z" fill="none" stroke="#7c6cf0" stroke-width="6" stroke-linejoin="round"/>',
+mob:'<path d="M8 35c0-13 17-15 27 0s27 13 27 0-17-15-27 0-27 13-27 0z" fill="none" stroke="#e8891c" stroke-width="8"/>',
+bridge:'<path d="M6 50h58" stroke="#b9a98c" stroke-width="6"/><path d="M8 48 20 26 32 48 44 26 56 48M20 26h24" stroke="#e5484d" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M8 48h48" stroke="#3b7dd8" stroke-width="4"/><rect x="2" y="50" width="10" height="12" fill="#a7a29a"/><rect x="58" y="50" width="10" height="12" fill="#a7a29a"/>'};
 const ic=(k,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 70 70" aria-hidden="true">${IC[k]}</svg>`;
 
 const mine=[
@@ -332,7 +364,7 @@ const lib=[
 {n:'DNA double helix',i:'dna',s:'Biology',u:173},{n:'Platonic solids set',i:'solid',s:'Maths',u:151},
 {n:'Gear train, 3 ratios',i:'gear',s:'Technology',u:122},{n:'Pyramid of Giza',i:'pyr',s:'History',u:97},
 {n:'Water molecule',i:'mol',s:'Chemistry',u:94},{n:'Cut-away Earth, 4 layers',i:'earth',s:'Geography',u:88},
-{n:'Plant cell',i:'cell',s:'Biology',u:76},{n:'Relief map of the Alps',i:'alps',s:'Geography',u:63}];
+{n:'Plant cell',i:'cell',s:'Biology',u:76},{n:'Truss bridge, load test',i:'bridge',s:'Physics',u:109},{n:'Relief map of the Alps',i:'alps',s:'Geography',u:63}];
 const printers=[
 {n:'Bambu Lab A1',r:'Room 204',st:'Ready',f:'White PLA · 72%',q:[]},
 {n:'Prusa MK4',r:'Technology room',st:'Printing',pct:63,f:'Sand PLA · 41%',q:[['Pyramid of Giza ×2','ready 23:10'],['Platonic solids ×6','queued']]}];
@@ -342,11 +374,11 @@ function rHome(){$('homePrn').innerHTML=printers.map(prnRow).join('<div style="h
  $('homeRecent').innerHTML=mine.slice(0,5).map(o=>`<button class="oc" data-n="${esc(o.n)}"><div class="th">${ic(o.i,54)}</div><div class="tx"><b>${esc(o.n)}</b><span class="tag ${stc(o.st)}">${esc(stx(o.st))}</span></div></button>`).join('')}
 let of='All';
 function rObj(){const fs=['All','Printing','Ready','Draft'];$('objF').innerHTML=fs.map(f=>`<button data-f="${f}" aria-pressed="${f===of}">${f==='Ready'?'Ready to collect':f==='Draft'?'Drafts':f}</button>`).join('');
- const r=mine.filter(o=>of==='All'||o.st===of);$('objL').innerHTML=r.length?r.map(o=>`<div class="row"><span class="ic">${ic(o.i,40)}</span><div><b>${esc(o.n)}</b><small>${esc(o.s)} · ${o.c} ${o.c>1?'copies':'copy'}</small></div><span class="tag ${stc(o.st)}">${esc(stx(o.st))}</span></div>`).join(''):'<p class="empty">Nothing here yet.</p>'}
+ const r=mine.filter(o=>of==='All'||o.st===of);$('objL').innerHTML=r.length?r.map(o=>`<div class="row" data-n="${esc(o.n)}" role="button" tabindex="0"><span class="ic">${ic(o.i,40)}</span><div><b>${esc(o.n)}</b><small>${esc(o.s)} · ${o.c} ${o.c>1?'copies':'copy'}</small></div><span class="tag ${stc(o.st)}">${esc(stx(o.st))}</span></div>`).join(''):'<p class="empty">Nothing here yet.</p>'}
 let lf='All';
 function rLib(){const subs=['All',...new Set(lib.map(o=>o.s))];$('libF').innerHTML=subs.map(s=>`<button data-f="${esc(s)}" aria-pressed="${s===lf}">${esc(s)}</button>`).join('');
  const q=$('libQ').value.trim().toLowerCase(),r=lib.filter(o=>(lf==='All'||o.s===lf)&&(!q||(o.n+' '+o.s).toLowerCase().includes(q)));
- $('libG').innerHTML=r.length?r.map(o=>`<button class="oc${o.nw?' nw':''}" data-n="${esc(o.n)}"><div class="th">${ic(o.i,54)}</div><div class="tx"><b>${esc(o.n)}</b>${o.nw?'<span class="tag o">New · from you</span>':''}${o.nw?'<span class="tag v">Shared just now</span>':`<span class="tag v">★ 4.8 · ${o.u} teachers</span>`}</div></button>`).join(''):'<p class="empty" style="grid-column:1/-1">No match. Photograph your textbook page to make it.</p>'}
+ $('libG').innerHTML=r.length?r.map(o=>`<button class="oc${o.nw?' nw':''}" data-n="${esc(o.n)}"><div class="th">${ic(o.i,54)}</div><div class="tx"><b>${esc(o.n)}</b>${o.nw?'<span class="tag o">New · from you</span>':''}${o.nw?'<span class="tag v">Shared just now</span>':`<span class="tag v">★ 4.8 · ${o.u} teachers</span>`}</div></button>`).join(''):`<p class="empty" style="grid-column:1/-1">No match. Photograph your textbook page, or <button class="ilnk" id="libDesc">describe it</button> and Tangible makes it.</p>`}
 function rPrn(){$('prnL').innerHTML=printers.map(p=>`<div class="pc"><h3>${esc(p.n)}</h3><div class="m">${esc(p.r)} · ${esc(p.f)}</div><div class="st"><span class="dot ${p.st==='Ready'?'':'b'}"></span>${p.st==='Ready'?'Ready':'Printing · '+p.pct+'%'}</div>${p.st==='Printing'?`<div class="bar"><i style="width:${p.pct}%"></i></div>`:''}<ul>${p.q.length?p.q.map(j=>`<li><span>${esc(j[0])}</span><small>${esc(j[1])}</small></li>`).join(''):'<li><small>Nothing in the queue</small></li>'}</ul></div>`).join('')}
 rHome();rObj();rLib();rPrn();
 $('objF').addEventListener('click',e=>{const b=e.target.closest('button');if(b){of=b.dataset.f;rObj()}});
@@ -363,7 +395,8 @@ function scr(id,push=true){const cur=document.querySelector('.scr.on');if(push&&
 let touched=false;window.__scr=scr;
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){hist=[];scr('t-'+t.dataset.tab,false)}
  if(e.target.closest('[data-back]')){scr(hist.pop()||'t-home',false)}
- const o=e.target.closest('.oc');if(o){if(o.dataset.n.startsWith('Cut-away Earth')){setLesson('earth');hist=['t-home'];scr('f-cfg',false)}else if(o.dataset.n.startsWith('Relief')){setLesson('relief');hist=['t-home'];scr('f-cfg',false)}else toast('Prototype: only the cut-away Earth and the relief model open.')}});
+ const o=e.target.closest('.oc,.row[data-n]');if(o){const k=keyOf(o.dataset.n);if(k){const cur=document.querySelector('.scr.on');setLesson(k);hist=[cur?cur.id:'t-home'];scr('f-cfg',false)}else toast('Coming soon in the prototype: this one is sample data.')}});
+function keyOf(n){if(typeof GENBY!=='undefined'&&GENBY[n]){const sp=genSpec(GENBY[n]);if(sp&&!sp.lib){useGen(sp,GENBY[n]);return 'gen'}}return /Earth/.test(n)?'earth':/Relief/.test(n)?'relief':/Pyramid/.test(n)?'pyr':/Water/.test(n)?'water':/Platonic/.test(n)?'solids':/Volcano/.test(n)?'volc':/DNA/.test(n)?'dna':/cell/i.test(n)?'cell':/Heart/i.test(n)?'heart':/Gear/i.test(n)?'gear':/bridge/i.test(n)?'bridge':null}
 
 const IMG='<img src="contour-map.jpg" alt="Photo of a textbook page with a contour map">';
 const LES={
@@ -378,11 +411,154 @@ relief:{t:'Relief model',pl:'relief models',ph:()=>IMG,ex:['Contour layers','Smo
  chk:[['Contour map · Geography · Grade 7','Matches tomorrow’s lesson on contour lines'],['Heights read from the map: 0 to 47 ft','5 layers, one per contour line every 10 ft'],['Bambu Lab A1 is free tonight','Room 204 · 4 colours loaded']],
  sz:{s:['8 × 8 cm',45,12,9],m:['12 × 12 cm',100,34,4],l:['16 × 16 cm',220,80,1]},sub:'5 contour layers',x:'Heights engraved · activity sheet',cls:'10:15',day:'Tomorrow',
  sheet:'<small>Activity sheet · 15 min · Grade 7</small><h3>Read the landscape</h3><ol><li>Find the highest point. What is its height?</li><li>Run your finger down the steepest side. Are the contour lines close together there?</li><li>Draw the path water would take from the top.</li></ol>',
- mine:{n:'Relief model, contour map',i:'alps',s:'Geography'}}};
+ mine:{n:'Relief model, contour map',i:'alps',s:'Geography'}},
+pyr:{t:'Pyramid of Giza',pl:'pyramids',ph:()=>IMG,ex:['Show the chambers','Solid pyramid'],cam:[[2.9,1.8,3.2],[0,.45,0]],
+ leg:[['#d9a441','Limestone body'],['#7a2e1f','Chambers and passages']],chk:[],
+ sz:{s:['6 cm base',60,18,9],m:['9 cm base',150,52,4],l:['14 cm base',340,140,1]},sub:'opens in 2 halves',x:'Scale engraved · activity sheet',cls:'10:15',day:'Tomorrow',
+ sheet:'<small>Activity sheet · 15 min · Grade 6</small><h3>Inside the Great Pyramid</h3><ol><li>Open the model. Find the King’s Chamber.</li><li>Measure the base and the height. What is the ratio?</li><li>Why would builders hide passages inside?</li></ol>',
+ mine:{n:'Pyramid of Giza, 1:20 000',i:'pyr',s:'History'},
+ build(){const g=new THREE.Group(),H=1.27,B=2,m=new THREE.MeshStandardMaterial({color:0xd9a441,roughness:.85,transparent:true,flatShading:true});
+  const geo=new THREE.ConeGeometry(B/Math.SQRT2,H,4,1);geo.rotateY(Math.PI/4);const p=new THREE.Mesh(geo,m);p.position.y=H/2;g.add(p);
+  const im=new THREE.MeshStandardMaterial({color:0x7a2e1f,roughness:.6}),inner=new THREE.Group();
+  const bx=(w,h,d,x,y,z,rx=0)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),im);b.position.set(x,y,z);b.rotation.x=rx;inner.add(b)};
+  bx(.2,.11,.1,.05,.5,0);bx(.12,.1,.12,0,.25,0);bx(.05,.05,.62,0,.33,.22,-.46);bx(.04,.04,.9,0,.2,.6,.46);bx(.15,.06,.15,0,-.12,.15);g.add(inner);
+  const base=new THREE.Mesh(new THREE.BoxGeometry(2.7,.04,2.7),new THREE.MeshStandardMaterial({color:0xeadcb8,roughness:.9}));base.position.y=-.02;g.add(base);
+  g.userData.anim=x=>{m.opacity=1-x*.8;m.depthWrite=x<.1;inner.visible=x>.04};return g}},
+water:{t:'Water molecule',pl:'water molecules',ph:()=>IMG,ex:['Space-filling','Ball and stick'],cam:[[0,.25,4.4],[0,0,0]],
+ leg:[['#e5484d','Oxygen'],['#d5d9e0','Hydrogen'],['#15181d','104.5° angle']],chk:[],
+ sz:{s:['4 cm',25,6,16],m:['7 cm',60,15,9],l:['10 cm',140,40,4]},sub:'exact 104.5° angle',x:'Atom letters engraved · activity sheet',cls:'10:15',day:'Tomorrow',
+ sheet:'<small>Activity sheet · 15 min · Grade 9</small><h3>Why water bends</h3><ol><li>Measure the angle between the two bonds.</li><li>Which atom is bigger? Why?</li><li>Switch to space-filling: where would the charges be?</li></ol>',
+ mine:{n:'Water molecule, exact angles',i:'mol',s:'Chemistry'},
+ build(){const g=new THREE.Group(),a=52.25*Math.PI/180,L=1;
+  const O=new THREE.Mesh(new THREE.SphereGeometry(1,40,30),new THREE.MeshStandardMaterial({color:0xe5484d,roughness:.35}));g.add(O);
+  const hm=new THREE.MeshStandardMaterial({color:0xe9ecf1,roughness:.35}),bm=new THREE.MeshStandardMaterial({color:0xaab2bf,roughness:.5,transparent:true});
+  const Hs=[1,-1].map(sgn=>{const h=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),hm);h.position.set(sgn*Math.sin(a)*L,-Math.cos(a)*L,0);g.add(h);
+   const b=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,L,16),bm);b.position.set(sgn*Math.sin(a)*L/2,-Math.cos(a)*L/2,0);b.rotation.z=sgn*a;g.add(b);return h});
+  const arc=new THREE.Mesh(new THREE.TorusGeometry(.62,.012,8,60,104.5*Math.PI/180),new THREE.MeshBasicMaterial({color:0x15181d}));arc.rotation.z=-(90+52.25)*Math.PI/180;g.add(arc);
+  g.position.y=.3;g.userData.anim=x=>{O.scale.setScalar(.42+.36*x);Hs.forEach(h=>h.scale.setScalar(.27+.3*x));bm.opacity=1-x;arc.visible=x<.5};return g}},
+solids:{t:'Platonic solids',pl:'sets of solids',ph:()=>IMG,ex:['See-through edges','Solid faces'],cam:[[0,1.9,5.6],[0,.4,0]],
+ leg:[['#e8501f','Tetrahedron'],['#f2a33a','Cube'],['#2f9e44','Octahedron'],['#3b7dd8','Dodecahedron'],['#7c6cf0','Icosahedron']],chk:[],
+ sz:{s:['3 cm each',60,15,6],m:['5 cm each',140,40,3],l:['7 cm each',300,95,1]},sub:'set of 5 solids',x:'Face counts engraved · activity sheet',cls:'10:15',day:'Tomorrow',
+ sheet:'<small>Activity sheet · 15 min · Grade 8</small><h3>Count faces, edges, corners</h3><ol><li>Count F, E and V for each solid.</li><li>Check that F − E + V = 2 every time.</li><li>Which solid looks most like a die?</li></ol>',
+ mine:{n:'Platonic solids set',i:'solid',s:'Maths'},
+ build(){const g=new THREE.Group(),C=[0xe8501f,0xf2a33a,0x2f9e44,0x3b7dd8,0x7c6cf0],G=[new THREE.TetrahedronGeometry(.42),new THREE.BoxGeometry(.56,.56,.56),new THREE.OctahedronGeometry(.42),new THREE.DodecahedronGeometry(.42),new THREE.IcosahedronGeometry(.42)],ms=[],ls=[];
+  G.forEach((geo,i)=>{const m=new THREE.MeshStandardMaterial({color:C[i],roughness:.5,flatShading:true,transparent:true});const me=new THREE.Mesh(geo,m);me.position.set((i-2)*.95,.5,0);g.add(me);ms.push(m);
+   const lm=new THREE.LineBasicMaterial({color:0x15181d,transparent:true});const l=new THREE.LineSegments(new THREE.EdgesGeometry(geo),lm);l.position.copy(me.position);g.add(l);ls.push(lm);me.userData.spin=l});
+  const base=new THREE.Mesh(new THREE.BoxGeometry(5,.04,1.2),new THREE.MeshStandardMaterial({color:0xe9e4d8,roughness:.8}));base.position.y=-.02;g.add(base);
+  g.userData.anim=x=>{ms.forEach(m=>{m.opacity=1-.75*x;m.depthWrite=x<.1});ls.forEach(l=>l.opacity=.25+.75*x)};return g}},
+volc:{t:'Volcano cross-section',pl:'volcano models',ph:()=>IMG,ex:['Make magma rise','Reset'],cam:[[-3.9,2.6,3.9],[-.2,.45,.2]],
+ leg:[['#7a5a48','Rock layers'],['#e2551e','Magma chamber'],['#ffb347','Conduit']],chk:[],
+ sz:{s:['6 cm',45,14,8],m:['10 cm',120,40,4],l:['14 cm',280,105,1]},sub:'cut-away, magma inside',x:'Labels engraved · activity sheet',cls:'10:15',day:'Tomorrow',
+ sheet:'<small>Activity sheet · 15 min · Grade 6</small><h3>Inside a volcano</h3><ol><li>Trace the path of magma from the chamber to the crater.</li><li>Why are the slopes made of layers?</li><li>Where would the lava go first?</li></ol>',
+ mine:{n:'Volcano cross-section',i:'volc',s:'Geography'},
+ build(){const g=new THREE.Group(),pr=[[.001,1.02],[.26,1.2],[.55,1.0],[.95,.6],[1.4,.22],[1.75,0]],pts=pr.map(p=>new THREE.Vector2(p[0],p[1]));
+  const geo=new THREE.LatheGeometry(pts,96,0,Math.PI*1.5),P=geo.attributes.position,col=[],sh=[0x7a5a48,0x8b6a55,0x6d4f3f,0x957461];
+  for(let k=0;k<P.count;k++){const c=new THREE.Color(sh[Math.floor(P.getY(k)/.18)%4]);col.push(c.r,c.g,c.b)}geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+  const rm=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9,side:THREE.DoubleSide});g.add(new THREE.Mesh(geo,rm));
+  const shp=new THREE.Shape();shp.moveTo(0,0);pr.slice().reverse().forEach(p=>shp.lineTo(-p[0],p[1]));shp.lineTo(0,1.02);shp.lineTo(0,0);
+  const fm=new THREE.MeshStandardMaterial({color:0x8b6a55,roughness:.9,side:THREE.DoubleSide}),mm=new THREE.MeshStandardMaterial({color:0xe2551e,emissive:0x5a1500,roughness:.6,side:THREE.DoubleSide}),cm=new THREE.MeshStandardMaterial({color:0xffb347,emissive:0x6a3000,roughness:.5,side:THREE.DoubleSide});
+  const conds=[];[0,1].forEach(i=>{const face=new THREE.Group();face.add(new THREE.Mesh(new THREE.ShapeGeometry(shp),fm));
+   const ch=new THREE.Mesh(new THREE.CircleGeometry(.5,40,Math.PI/2,Math.PI),mm);ch.scale.y=.42;ch.position.set(0,.22,.003);face.add(ch);
+   const cd=new THREE.Mesh(new THREE.PlaneGeometry(.09,.85),cm);cd.geometry.translate(-.045,.425,0);cd.position.set(0,.3,.006);face.add(cd);conds.push(cd);
+   if(i){face.rotation.y=Math.PI/2}g.add(face)});
+  const base=new THREE.Mesh(new THREE.BoxGeometry(4,.04,4),new THREE.MeshStandardMaterial({color:0xe9e4d8,roughness:.8}));base.position.y=-.02;g.add(base);
+  g.userData.anim=x=>{conds.forEach(c=>c.scale.y=.08+.92*x);mm.emissiveIntensity=cm.emissiveIntensity=.6+1.2*x};return g}},
+dna:{t:'DNA double helix',pl:'DNA models',ph:()=>IMG,ex:['Unzip','Zip back'],cam:[[0,.3,4.3],[0,0,0]],
+ leg:[['#3b7dd8','A'],['#f2a33a','T'],['#2f9e44','C'],['#e5484d','G'],['#9aa3b2','Backbone']],chk:[],
+ sz:{s:['8 cm',50,9,8],m:['12 cm',110,22,5],l:['18 cm',260,60,2]},sub:'12 base pairs, unzips',x:'Base letters engraved · activity sheet',cls:'10:15',day:'Tomorrow',
+ sheet:'<small>Activity sheet · 15 min · Grade 10</small><h3>Copying the code of life</h3><ol><li>Unzip the model. Which bases always pair together?</li><li>Write the sequence of one strand.</li><li>Write the matching strand.</li></ol>',
+ mine:{n:'DNA double helix',i:'dna',s:'Biology'},
+ build(){const g=new THREE.Group(),n=12,R=.5,rise=.17,tw=36*Math.PI/180,seq='ATCGGATCCTAG',pc={A:0x3b7dd8,T:0xf2a33a,C:0x2f9e44,G:0xe5484d},comp={A:'T',T:'A',C:'G',G:'C'};
+  const S=[new THREE.Group(),new THREE.Group()];S.forEach(x=>g.add(x));const bb=new THREE.MeshStandardMaterial({color:0x9aa3b2,roughness:.4}),c1=[],c2=[];
+  for(let i=0;i<n;i++){const y=(i-(n-1)/2)*rise,t=i*tw,p1=new THREE.Vector3(Math.cos(t)*R,y,Math.sin(t)*R),p2=new THREE.Vector3(Math.cos(t+2.4)*R,y,Math.sin(t+2.4)*R);c1.push(p1);c2.push(p2);
+   const mid=p1.clone().add(p2).multiplyScalar(.5);[[p1,seq[i],0],[p2,comp[seq[i]],1]].forEach(([p,b,k])=>{const len=p.distanceTo(mid),cy=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,len,10),new THREE.MeshStandardMaterial({color:pc[b],roughness:.5}));
+    cy.position.copy(p.clone().add(mid).multiplyScalar(.5));cy.lookAt(mid);cy.rotateX(Math.PI/2);S[k].add(cy);const sp=new THREE.Mesh(new THREE.SphereGeometry(.07,14,10),bb);sp.position.copy(p);S[k].add(sp)})}
+  [c1,c2].forEach((c,k)=>S[k].add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(c),120,.035,8),bb)));
+  g.userData.anim=x=>{S[0].position.x=-x*.45;S[1].position.x=x*.45};return g}},
+cell:{t:'Plant cell',pl:'plant cells',ph:()=>IMG,ex:['Take out organelles','Put back'],cam:[[3.1,2.7,3.7],[0,.8,0]],
+ leg:[['#8ccf7e','Cell wall'],['#6f5bd6','Nucleus'],['#2f9e44','Chloroplasts'],['#9fd3f5','Vacuole'],['#f2a33a','Mitochondria']],chk:[],
+ sz:{s:['6 cm',70,20,6],m:['10 cm',160,55,3],l:['14 cm',360,140,1]},sub:'6 removable organelles',x:'Names engraved · activity sheet',cls:'10:15',day:'Tomorrow',
+ sheet:'<small>Activity sheet · 15 min · Grade 7</small><h3>Build a plant cell</h3><ol><li>Take out every organelle and name it.</li><li>Which one makes food from sunlight?</li><li>Put them back in the right place.</li></ol>',
+ mine:{n:'Plant cell, removable organelles',i:'cell',s:'Biology'},
+ build(){const g=new THREE.Group(),wall=new THREE.Mesh(new THREE.BoxGeometry(2.2,1.1,1.4),new THREE.MeshStandardMaterial({color:0x8ccf7e,transparent:true,opacity:.28,roughness:.6,depthWrite:false}));wall.position.y=.55;g.add(wall);
+  const we=new THREE.LineSegments(new THREE.EdgesGeometry(wall.geometry),new THREE.LineBasicMaterial({color:0x2f6b2a}));we.position.copy(wall.position);g.add(we);
+  const fl=new THREE.Mesh(new THREE.BoxGeometry(2.2,.05,1.4),new THREE.MeshStandardMaterial({color:0x8ccf7e,roughness:.7}));fl.position.y=.02;g.add(fl);
+  const org=[],add=(geo,c,x,y,z,sx=1,sy=1,sz=1)=>{const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:c,roughness:.45,transparent:c===0x9fd3f5,opacity:c===0x9fd3f5?.75:1}));m.scale.set(sx,sy,sz);m.position.set(x,y,z);m.userData.y0=y;g.add(m);org.push(m)};
+  const sp=new THREE.SphereGeometry(1,28,20);add(new THREE.BoxGeometry(1,.7,.9),0x9fd3f5,.35,.45,0);add(sp,0x6f5bd6,-.62,.45,.1,.26,.26,.26);
+  [[-.75,.3,-.45],[-.3,.75,.45],[.85,.85,-.4],[-.85,.8,-.35],[.9,.25,.45]].forEach(p=>add(sp,0x2f9e44,...p,.2,.08,.12));
+  [[-.25,.25,.45],[.95,.6,.1],[-.9,.25,.45]].forEach(p=>add(sp,0xf2a33a,...p,.16,.06,.06));
+  g.userData.anim=x=>{org.forEach((o,i)=>o.position.y=o.userData.y0+x*(.8+(i%4)*.12))};return g}},
+heart:{t:'Human heart',pl:'heart models',ph:()=>IMG,ex:['Open the heart','Close it'],cam:[[-.2,.5,6.6],[-1.05,.1,0]],
+ leg:[['#c2453c','Heart muscle'],['#5b8fd9','Right side · blood to the lungs'],['#e5484d','Left side · blood to the body'],['#f0d9c8','Septum']],chk:[],
+ sz:{s:['6 cm',60,16,6],m:['9 cm',140,44,3],l:['13 cm',320,120,1]},sub:'opens on a hinge, 4 chambers',x:'Chamber names engraved · activity sheet',cls:'10:15',day:'Tomorrow',
+ sheet:'<small>Activity sheet · 15 min · Grade 8</small><h3>Follow a drop of blood</h3><ol><li>Open the heart. Name the four chambers.</li><li>Which wall is thicker, left or right? Why?</li><li>Trace a drop of blood from the body to the lungs and back.</li></ol>',
+ mine:{n:'Human heart that opens',i:'heart',s:'Biology'},
+ build(){const g=new THREE.Group(),s=new THREE.Shape();
+  s.moveTo(.15,-1.15);s.bezierCurveTo(-.25,-.85,-1.05,-.35,-.98,.22);s.bezierCurveTo(-.92,.72,-.4,.86,-.02,.5);s.bezierCurveTo(.32,.86,.98,.78,1,.22);s.bezierCurveTo(1.02,-.38,.5,-.85,.15,-1.15);
+  const D=.32,bt=.1,opt={depth:D,bevelEnabled:true,bevelThickness:bt,bevelSize:.09,bevelSegments:5,curveSegments:40},mus=new THREE.MeshStandardMaterial({color:0xc2453c,roughness:.55});
+  const back=new THREE.ExtrudeGeometry(s,opt);back.translate(0,0,-(D+bt));g.add(new THREE.Mesh(back,mus));
+  const fg=new THREE.ExtrudeGeometry(s,opt);fg.translate(1.02,0,bt);const front=new THREE.Mesh(fg,mus),hinge=new THREE.Group();hinge.position.x=-1.02;front.position.x=0;hinge.add(front);g.add(hinge);
+  const face=new THREE.Group(),el=(c,x,y,rx,ry,r=0)=>{const m=new THREE.Mesh(new THREE.CircleGeometry(1,40),new THREE.MeshStandardMaterial({color:c,roughness:.5}));m.scale.set(rx,ry,1);m.position.set(x,y,.004);m.rotation.z=r;face.add(m)};
+  const sm=new THREE.MeshStandardMaterial({color:0xf0d9c8,roughness:.6}),sep=new THREE.Mesh(new THREE.ShapeGeometry(s,40),sm);sep.scale.set(.86,.86,1);sep.position.set(0,-.02,.002);face.add(sep);
+  el(0x8fb4ea,-.48,.3,.3,.2,.2);el(0x5b8fd9,-.36,-.3,.3,.44,.35);el(0xf08a8d,.48,.3,.3,.2,-.2);el(0xe5484d,.32,-.36,.34,.5,-.3);
+  g.add(face);const f2=face.clone();f2.rotation.y=Math.PI;f2.position.set(1.02,0,-.008);front.add(f2);
+  const tube=(pts,r,c)=>{const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p))),60,r,16),new THREE.MeshStandardMaterial({color:c,roughness:.45}));g.add(m)};
+  tube([[.12,.35,-.2],[.18,.95,-.2],[-.05,1.3,-.2],[-.45,1.2,-.25],[-.5,.85,-.35]],.13,0xd9474a);
+  tube([[-.15,.4,-.1],[-.08,.85,-.08],[.3,1.02,-.12],[.62,.98,-.2]],.11,0x5b8fd9);
+  tube([[-.7,.3,-.25],[-.72,.75,-.25],[-.72,1.15,-.25]],.1,0x5b8fd9);
+  g.rotation.z=-.28;g.position.y=.15;
+  g.userData.anim=x=>{hinge.rotation.y=-x*Math.PI};return g}},
+gear:{t:'Gear train, 3 ratios',pl:'gear trains',ph:()=>IMG,ex:['Turn the crank','Stop'],cam:[[-.4,4.9,4.4],[-.4,0,-.1]],
+ leg:[['#3b7dd8','36 teeth'],['#f2a33a','24 teeth'],['#2f9e44','12 teeth'],['#15181d','White dots count turns']],chk:[],
+ sz:{s:['8 cm board',45,14,6],m:['12 cm board',95,30,3],l:['16 cm board',170,58,1]},sub:'3 gears that really turn',x:'Teeth counts engraved · activity sheet',cls:'10:15',day:'Tomorrow',
+ sheet:'<small>Activity sheet · 15 min · Grade 8</small><h3>Faster or stronger?</h3><ol><li>Turn the big gear once. How many turns does the small one make?</li><li>Write the ratio for each pair of gears.</li><li>Which way does each gear turn? Why do they alternate?</li></ol>',
+ mine:{n:'Gear train, 3 ratios',i:'gear',s:'Technology'},
+ build(){const g=new THREE.Group(),m=.06,plate=new THREE.Group();g.add(plate);plate.rotation.x=-Math.PI/2;
+  const mk=(N,col,cx,cy,phi)=>{const r=N*m/2,ra=r+m,rr=r-1.25*m,p=2*Math.PI/N,s=new THREE.Shape();
+   for(let k=0;k<N;k++){const c=k*p,pt=(a,R)=>[Math.cos(a)*R,Math.sin(a)*R],A=[[c-.5*p,rr],[c-.3*p,rr],[c-.16*p,ra],[c+.16*p,ra],[c+.3*p,rr]];A.forEach(([a,R],j)=>{const q=pt(a,R);k||j?s.lineTo(...q):s.moveTo(...q)})}
+   s.closePath();const h=new THREE.Path();h.absarc(0,0,.07,0,Math.PI*2,true);s.holes.push(h);
+   if(N>12){[0,1,2,3,4,5].forEach(i=>{const a=i*Math.PI/3+.5,R=r*.55,w=new THREE.Path();w.absarc(Math.cos(a)*R,Math.sin(a)*R,r*.16,0,Math.PI*2,true);s.holes.push(w)})}
+   const geo=new THREE.ExtrudeGeometry(s,{depth:.14,bevelEnabled:true,bevelThickness:.015,bevelSize:.012,bevelSegments:2,curveSegments:8});
+   const gm=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:col,roughness:.5,flatShading:false}));const piv=new THREE.Group();piv.position.set(cx,cy,.06);piv.add(gm);
+   const dot=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.02,20),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.4}));dot.rotation.x=Math.PI/2;dot.position.set(r*.82,0,.17);piv.add(dot);
+   const peg=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,.32,20),new THREE.MeshStandardMaterial({color:0x5a6270,roughness:.4}));peg.rotation.x=Math.PI/2;peg.position.set(cx,cy,.16);plate.add(peg);
+   piv.rotation.z=phi;piv.userData={phi,N};plate.add(piv);return piv};
+  const r36=1.08,r24=.72,r12=.36,b=Math.PI/3;
+  const x24=.55,y24=0,G36=mk(36,0x3b7dd8,x24-r36-r24,0,0),G24=mk(24,0xe8891c,x24,y24,-Math.PI/24),G12=mk(12,0x2f9e44,x24+(r24+r12)*Math.cos(b),y24+(r24+r12)*Math.sin(b),b+Math.PI);
+  const crank=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.35,16),new THREE.MeshStandardMaterial({color:0x15181d,roughness:.4}));crank.rotation.x=Math.PI/2;crank.position.set(-.85,0,.36);G36.add(crank);
+  const board=new THREE.Mesh(new THREE.BoxGeometry(4.5,2.8,.08),new THREE.MeshStandardMaterial({color:0xe9e4d8,roughness:.85}));board.position.set(-.35,.1,-.04);plate.add(board);
+  let th=0,last=performance.now();
+  g.userData.anim=x=>{const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;th+=dt*x*1.1;
+   G36.rotation.z=G36.userData.phi+th;G24.rotation.z=G24.userData.phi-th*36/24;G12.rotation.z=G12.userData.phi+th*36/12};
+  return g}},
+bridge:{t:'Truss bridge',pl:'bridge models',ph:()=>IMG,ex:['Add a load','Remove the load'],cam:[[2.1,1.5,5.1],[0,.25,0]],
+ leg:[['#e5484d','Squeezed (compression)'],['#3b7dd8','Stretched (tension)'],['#b9a98c','Deck'],['#5a6270','Load']],chk:[],
+ sz:{s:['15 cm span',55,16,4],m:['20 cm span',110,32,3],l:['25 cm span',200,60,1]},sub:'Warren truss, load test',x:'Member forces engraved · activity sheet',cls:'10:15',day:'Tomorrow',
+ sheet:'<small>Activity sheet · 15 min · Grade 8</small><h3>Why bridges use triangles</h3><ol><li>Add a load. Which bars are squeezed and which are stretched?</li><li>Press on a square of straws, then on a triangle. Which one holds its shape?</li><li>Put coins in the middle of the printed bridge. How many before it bends?</li></ol>',
+ mine:{n:'Truss bridge, load test',i:'bridge',s:'Physics'},
+ build(){const g=new THREE.Group(),P=6,L=4,dx=L/P,H=.62,Z=[-.42,.42],neutral=new THREE.Color(0xc9ccd2),RED=new THREE.Color(0xe5484d),BLUE=new THREE.Color(0x3b7dd8),bars=[],up=new THREE.Vector3(0,1,0);
+  const B=k=>new THREE.Vector3(-L/2+k*dx,0,0),T=k=>new THREE.Vector3(-L/2+(k+.5)*dx,H,0);
+  const bar=(a,b,sg,z,r=.035)=>{const m=new THREE.MeshStandardMaterial({color:0xc9ccd2,roughness:.45}),me=new THREE.Mesh(new THREE.CylinderGeometry(r,r,1,12),m);g.add(me);bars.push({a,b,sg,z,me,m})};
+  Z.forEach(z=>{for(let k=0;k<P;k++)bar(B(k),B(k+1),-1,z);for(let k=0;k<P-1;k++)bar(T(k),T(k+1),1,z);
+   for(let k=0;k<P;k++){const left=k<P/2;bar(B(k),T(k),left?1:-1,z);bar(T(k),B(k+1),left?-1:1,z)}});
+  for(let k=0;k<P-1;k++)bar(T(k).setZ(Z[0]),T(k).setZ(Z[1]),0,0,.025);
+  const deckM=new THREE.MeshStandardMaterial({color:0xb9a98c,roughness:.8}),deck=[];for(let k=0;k<P;k++){const d=new THREE.Mesh(new THREE.BoxGeometry(dx*.98,.05,.86),deckM);g.add(d);deck.push({d,k})}
+  const abM=new THREE.MeshStandardMaterial({color:0xa7a29a,roughness:.9});[-1,1].forEach(sx=>{const a=new THREE.Mesh(new THREE.BoxGeometry(.36,.4,1.05),abM);a.position.set(sx*(L/2+.08),-.21,0);g.add(a)});
+  const load=new THREE.Group(),lm=new THREE.MeshStandardMaterial({color:0x5a6270,roughness:.5});const body=new THREE.Mesh(new THREE.BoxGeometry(.7,.3,.5),lm);body.position.set(-.08,.2,0);load.add(body);
+  const cab=new THREE.Mesh(new THREE.BoxGeometry(.25,.24,.48),new THREE.MeshStandardMaterial({color:0xf2a33a,roughness:.5}));cab.position.set(.4,.17,0);load.add(cab);
+  [[-.3,.2],[-.3,-.2],[.15,.2],[.15,-.2],[.42,.2],[.42,-.2]].forEach(([x,z])=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.06,16),new THREE.MeshStandardMaterial({color:0x15181d}));w.rotation.x=Math.PI/2;w.position.set(x,.06,z);load.add(w)});g.add(load);
+  const def=(x,a)=>-a*.09*Math.sin(Math.PI*(x+L/2)/L),tmp=new THREE.Vector3();
+  g.userData.anim=x=>{bars.forEach(o=>{const a=o.a.clone(),b=o.b.clone();a.z=b.z=o.z||a.z;if(o.sg===0){a.z=Z[0];b.z=Z[1]}a.y+=def(a.x,x);b.y+=def(b.x,x);
+    const d=tmp.subVectors(b,a),len=d.length();o.me.position.copy(a).add(b).multiplyScalar(.5);o.me.scale.set(1,len,1);o.me.quaternion.setFromUnitVectors(up,d.normalize());
+    o.m.color.copy(neutral).lerp(o.sg>0?RED:o.sg<0?BLUE:neutral,x)});
+   deck.forEach(({d,k})=>{const cx=-L/2+(k+.5)*dx;d.position.set(cx,.03+def(cx,x),0)});
+   load.visible=x>.02;load.position.set(0,.06+def(0,x)+(1-x)*1.3,0)};
+  return g}}};
+
 let LS='earth';
 function setLesson(k){LS=k;const l=LES[k];touched=false;tg=0;ex=0;
  $('live').innerHTML=`<div class="frm${k==='relief'?' rel':''}">${l.ph()}<div class="brk" id="brk"></div></div>`;
- $('chk').innerHTML=l.chk.map(c=>`<li><i>✓</i><div><b>${c[0]}</b><small>${c[1]}</small></div></li>`).join('');
+ $('chk').innerHTML=l.chk.map(c=>`<li><i>✓</i><div><b>${esc(c[0])}</b><small>${esc(c[1])}</small></div></li>`).join('');
  $('cfgT').textContent=l.t;$('leg').innerHTML=l.leg.map(c=>`<span><i style="background:${c[0]}"></i>${c[1]}</span>`).join('');
  $('sX').textContent=l.x;$('sheet').innerHTML=l.sheet;$('explode').textContent=l.ex[0];$('explode').setAttribute('aria-pressed','false');
  for(const b of $('size').children)b.textContent=l.sz[b.dataset.v][0];est();sum();if(started)apply3d()}
@@ -390,7 +566,166 @@ window.__setLesson=setLesson;
 function openCam(){resetAsk();const b=$('brk');b.style.animation='none';b.offsetWidth;b.style.animation='';scr('f-cam')}
 $('homeCam').addEventListener('click',()=>{setLesson('relief');openCam()});$('fab').addEventListener('click',()=>{setLesson('relief');openCam()});
 $('camX').addEventListener('click',()=>scr(hist.pop()||'t-home',false));
-$('qDesc').addEventListener('click',()=>{readPage()});
+
+/* ---------- Describe it: text prompt -> 3D model ---------- */
+const rnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const pcard=t=>`<div class="pcard"><small>✦ Your description</small><p>“${esc(t)}”</p><span class="pgrid"></span></div>`;
+const PRN=['Bambu Lab A1 is free tonight','Room 204 · ready to print'];
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+
+function parseF(src){const s=src.toLowerCase().replace(/[·×∙]/g,'*').replace(/[−–]/g,'-').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s+/g,'');
+ const tk=s.match(/\d*\.?\d+|[a-z]+|[-+*/^()]/g);if(!tk||tk.join('')!==s)return null;
+ const F={sin:Math.sin,cos:Math.cos,tan:Math.tan,exp:Math.exp,log:Math.log,ln:Math.log,sqrt:Math.sqrt,abs:Math.abs,atan:Math.atan,sinh:Math.sinh,cosh:Math.cosh,tanh:Math.tanh},names=Object.keys(F).concat(['pi']).sort((a,b)=>b.length-a.length);
+ const T=[];for(const t of tk){if(/^[a-z]+$/.test(t)){let w=t;while(w){const n=names.find(k=>w.startsWith(k));if(n){T.push(n);w=w.slice(n.length)}else if('xyre'.includes(w[0])){T.push(w[0]);w=w.slice(1)}else return null}}else T.push(t)}
+ const U=[];T.forEach(t=>{const p=U[U.length-1],endV=p!==undefined&&(/^[\d.]/.test(p)||p===')'||(p.length===1&&'xyre'.includes(p))||p==='pi'),startV=/^[\d.]/.test(t)||t==='('||/^[a-z]+$/.test(t);if(endV&&startV)U.push('*');U.push(t)});
+ let i=0;const pk=()=>U[i],nx=()=>U[i++];
+ const ex=()=>{let a=term();while(pk()==='+'||pk()==='-'){const o=nx(),b=term(),A=a;a=o==='+'?(x,y,r)=>A(x,y,r)+b(x,y,r):(x,y,r)=>A(x,y,r)-b(x,y,r)}return a};
+ const term=()=>{let a=un();while(pk()==='*'||pk()==='/'){const o=nx(),b=un(),A=a;a=o==='*'?(x,y,r)=>A(x,y,r)*b(x,y,r):(x,y,r)=>A(x,y,r)/b(x,y,r)}return a};
+ const un=()=>{if(pk()==='-'){nx();const a=un();return(x,y,r)=>-a(x,y,r)}if(pk()==='+'){nx();return un()}return pw()};
+ const pw=()=>{const a=at();if(pk()==='^'){nx();const b=un();return(x,y,r)=>Math.pow(a(x,y,r),b(x,y,r))}return a};
+ const at=()=>{const t=nx();if(t===undefined)throw 0;if(/^[\d.]/.test(t)){const v=+t;return()=>v}
+  if(t==='x')return x=>x;if(t==='y')return(x,y)=>y;if(t==='r')return(x,y,r)=>r;if(t==='e')return()=>Math.E;if(t==='pi')return()=>Math.PI;
+  if(F[t]){const f=F[t];if(pk()==='('){nx();const a=ex();if(nx()!==')')throw 0;return(x,y,r)=>f(a(x,y,r))}const a=pw();return(x,y,r)=>f(a(x,y,r))}
+  if(t==='('){const a=ex();if(nx()!==')')throw 0;return a}throw 0};
+ try{const f=ex();if(i!==U.length)return null;let ok=0;for(let k=0;k<25;k++){const x=(k%5-2)*1.3,y=(Math.floor(k/5)-2)*1.3;if(isFinite(f(x,y,Math.hypot(x,y))))ok++}return ok>12?f:null}catch(e){return null}}
+
+/* Seifert surface of the (2,n) torus knot: 2 discs + n half-twisted bands */
+function bSeif(n){const g=new THREE.Group(),R=1,w=.5,a=.62,mat=new THREE.MeshStandardMaterial({color:0x15803f,roughness:.38,side:THREE.DoubleSide});
+ const dT=new THREE.Mesh(new THREE.CircleGeometry(R,72),mat),dB=new THREE.Mesh(new THREE.CircleGeometry(R,72),mat);[dT,dB].forEach(d=>{d.rotation.x=-Math.PI/2;g.add(d)});
+ const S=48,W=6,bands=[];
+ for(let i=0;i<n;i++){const geo=new THREE.BufferGeometry(),pos=new Float32Array((S+1)*(W+1)*3),idx=[];
+  for(let s=0;s<S;s++)for(let j=0;j<W;j++){const A=s*(W+1)+j,B=A+W+1;idx.push(A,B,A+1,B,B+1,A+1)}
+  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setIndex(idx);g.add(new THREE.Mesh(geo,mat));bands.push({geo,pos,phi:2*Math.PI*i/n+Math.PI/2})}
+ let lh=-1;const set=h=>{if(Math.abs(h-lh)<.001)return;lh=h;dT.position.y=h;dB.position.y=-h;
+  bands.forEach(b=>{const c=Math.cos(b.phi),sn=Math.sin(b.phi);let k=0;
+   for(let s=0;s<=S;s++){const th=Math.PI*s/S,ra=R-.12+a*Math.sin(th),y=h*Math.cos(th),Tr=a*Math.cos(th),Ty=-h*Math.sin(th),L=Math.hypot(Tr,Ty)||1,Nr=-Ty/L,Ny=Tr/L,ct=Math.cos(th),st=Math.sin(th);
+    const dx=-ct*sn+st*Nr*c,dy=st*Ny,dz=ct*c+st*Nr*sn;
+    for(let j=0;j<=W;j++){const u=(j/W-.5)*w;b.pos[k++]=ra*c+u*dx;b.pos[k++]=y+u*dy;b.pos[k++]=ra*sn+u*dz}}
+   b.geo.attributes.position.needsUpdate=true;b.geo.computeVertexNormals();b.geo.computeBoundingSphere()})};
+ set(.26);g.position.y=.1;g.userData.anim=x=>set(.26+x*.5);return g}
+
+/* Enzyme surface + substrate peptides (stylised, hands-on model) */
+function bP4H(){const g=new THREE.Group(),rn=rnd(11),geo=new THREE.SphereGeometry(1,150,110),P=geo.attributes.position,v=new THREE.Vector3(),SC=new THREE.Vector3(1.0,.72,.82),C0=new THREE.Vector3(.5,.8,0);
+ const rv=()=>new THREE.Vector3(rn()*2-1,rn()*2-1,rn()*2-1).normalize(),B=[];
+ for(let i=0;i<6;i++)B.push([rv(),.26,.5]);for(let i=0;i<170;i++)B.push([rv(),.05+rn()*.09,.12+rn()*.09]);
+ const d0=new THREE.Vector3(-.35,.8,.5).normalize(),g0=new THREE.Vector3(1,0,0).addScaledVector(d0,-d0.x).normalize();
+ for(let t=-.6;t<=.61;t+=.1)B.push([d0.clone().multiplyScalar(Math.cos(t)).addScaledVector(g0,Math.sin(t)),-.3,.19]);
+ for(let k=0;k<P.count;k++){v.fromBufferAttribute(P,k).normalize();let r=1;for(const[c,A,s]of B)r+=A*Math.exp(-(2-2*v.dot(c))/(s*s));
+  r+=.018*Math.sin(17*v.x+1)*Math.sin(13*v.y)*Math.sin(19*v.z+2);v.multiplyScalar(r).multiply(SC);P.setXYZ(k,v.x,v.y,v.z)}
+ geo.computeVertexNormals();const prot=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x1f8a3a,roughness:.8}));prot.position.copy(C0);g.add(prot);
+ const site=d0.clone().multiplyScalar(.74).multiply(SC).add(C0),fe=new THREE.Mesh(new THREE.SphereGeometry(.085,20,14),new THREE.MeshStandardMaterial({color:0xff6a2b,emissive:0x7a2000,roughness:.4}));fe.position.copy(site);g.add(fe);
+ const table=new THREE.Mesh(new THREE.BoxGeometry(5,.06,3.4),new THREE.MeshStandardMaterial({color:0xb98a52,roughness:.85}));table.position.set(-.1,-.03,0);g.add(table);
+ const rod=()=>{const r=new THREE.Group(),cg=new THREE.CylinderGeometry(.075,.075,.78,16,60),cp=cg.attributes.position,q=new THREE.Vector3(),rr=rnd(5);
+  for(let k=0;k<cp.count;k++){q.fromBufferAttribute(cp,k);const rad=Math.hypot(q.x,q.z);if(rad>.01){const an=Math.atan2(q.z,q.x),f=1+.22*Math.sin(an+q.y*70)+.12*(rr()-.5);q.x*=f;q.z*=f;cp.setXYZ(k,q.x,q.y,q.z)}}
+  cg.computeVertexNormals();r.add(new THREE.Mesh(cg,new THREE.MeshStandardMaterial({color:0xf3f1ea,roughness:1})));
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.14,20),new THREE.MeshStandardMaterial({color:0xf07a2a,roughness:.5}));cap.position.y=.45;r.add(cap);
+  const tip=new THREE.Mesh(new THREE.CylinderGeometry(.028,.028,.06,12),new THREE.MeshStandardMaterial({color:0xb9bec6,roughness:.3,metalness:.4}));tip.position.y=.55;r.add(tip);return r};
+ const up=new THREE.Vector3(0,1,0),rods=[];
+ for(let i=0;i<6;i++){const r=rod(),a=-.55+i*.2,dir=new THREE.Vector3(Math.cos(a),0,Math.sin(a)),p=new THREE.Vector3(-1.55+(i%2)*.22,.085,-1.05+i*.42);
+  r.position.copy(p);r.quaternion.setFromUnitVectors(up,dir);r.userData={p,q:r.quaternion.clone()};g.add(r);rods.push(r)}
+ const R0=rods[2],qd=new THREE.Quaternion().setFromUnitVectors(up,g0.clone().negate()),pd=d0.clone().multiplyScalar(.9).multiply(SC).add(C0).addScaledVector(g0,.12);
+ g.userData.anim=x=>{const s=x*x*(3-2*x);R0.position.lerpVectors(R0.userData.p,pd,s);R0.position.y+=Math.sin(Math.PI*s)*.7;R0.quaternion.copy(R0.userData.q).slerp(qd,s);fe.material.emissiveIntensity=.6+1.4*x};
+ return g}
+
+/* z = f(x,y) surface, printable on a base, with contour-layer option */
+function bSurf(f){const g=new THREE.Group(),N=120,S=2.6,D=3,geo=new THREE.PlaneGeometry(S,S,N,N);geo.rotateX(-Math.PI/2);const P=geo.attributes.position,z=[];
+ for(let k=0;k<P.count;k++){const x=P.getX(k)/S*2*D,y=-P.getZ(k)/S*2*D;const v=f(x,y,Math.hypot(x,y));z.push(isFinite(v)?v:NaN)}
+ const ok=z.filter(isFinite).sort((a,b)=>a-b),lo=ok[Math.floor(ok.length*.01)],hi=ok[Math.floor(ok.length*.99)],rg=(hi-lo)||1,H=1.1,zs=[],zq=[],col=[];
+ const C=[0x2f6b2a,0x6d8f22,0xb8951c,0xbd6418,0x93391a].map(c=>new THREE.Color(c)),c=new THREE.Color();
+ z.forEach(v=>{const t=isFinite(v)?Math.min(1,Math.max(0,(v-lo)/rg)):0,b=Math.min(7,Math.floor(t*8));zs.push(.04+t*H);zq.push(.04+(b+.5)/8*H);const u=t*4,i=Math.min(3,Math.floor(u));c.copy(C[i]).lerp(C[i+1],u-i);col.push(c.r,c.g,c.b)});
+ geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.add(new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.6,side:THREE.DoubleSide})));
+ const slab=new THREE.Mesh(new THREE.BoxGeometry(S,.12,S),new THREE.MeshStandardMaterial({color:0xe9e4d8,roughness:.8}));slab.position.y=-.06;g.add(slab);
+ let lm=-1;g.userData.anim=x=>{if(Math.abs(x-lm)<.002)return;lm=x;for(let k=0;k<P.count;k++)P.setY(k,zs[k]+(zq[k]-zs[k])*x);P.needsUpdate=true;geo.computeVertexNormals()};
+ g.userData.anim(0);return g}
+
+/* Knots as tubes; toggle flattens them into a knot diagram */
+function bKnot(fn,col){const g=new THREE.Group(),pts=[];for(let i=0;i<600;i++){const t=i/600*Math.PI*2;pts.push(fn(t))}
+ const tube=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,true),600,.13,20,true),new THREE.MeshStandardMaterial({color:col,roughness:.35}));
+ const k=new THREE.Group();k.add(tube);k.rotation.x=-Math.PI/2;const w=new THREE.Group();w.add(k);w.position.y=.55;g.add(w);
+ const base=new THREE.Mesh(new THREE.CylinderGeometry(1.75,1.75,.04,64),new THREE.MeshStandardMaterial({color:0xe9e4d8,roughness:.8}));base.position.y=-.02;g.add(base);
+ g.userData.anim=x=>{w.scale.y=1-.82*x;w.position.y=.55-.37*x};return g}
+
+/* Möbius strip with an ant that walks round twice */
+function bMob(){const g=new THREE.Group(),R=1.15,Wd=.42,U=160,V=10,pos=[],idx=[];
+ const M=(u,v)=>new THREE.Vector3((R+v*Math.cos(u/2))*Math.cos(u),v*Math.sin(u/2),(R+v*Math.cos(u/2))*Math.sin(u));
+ for(let i=0;i<=U;i++)for(let j=0;j<=V;j++){const p=M(i/U*Math.PI*2,(j/V-.5)*2*Wd);pos.push(p.x,p.y,p.z)}
+ for(let i=0;i<U;i++)for(let j=0;j<V;j++){const a=i*(V+1)+j,b=a+V+1;idx.push(a,b,a+1,b,b+1,a+1)}
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setIndex(idx);geo.computeVertexNormals();
+ const strip=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0xe8891c,roughness:.45,side:THREE.DoubleSide}));const w=new THREE.Group();w.add(strip);w.position.y=.75;w.rotation.x=.25;g.add(w);
+ const ant=new THREE.Group(),am=new THREE.MeshStandardMaterial({color:0x15181d,roughness:.4});[0,.07,.14].forEach((o,i)=>{const s=new THREE.Mesh(new THREE.SphereGeometry(i===1?.045:.055,14,10),am);s.position.x=o-.07;ant.add(s)});w.add(ant);
+ const trail=[];for(let i=0;i<14;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(.025,8,6),new THREE.MeshBasicMaterial({color:0xe5484d,transparent:true,opacity:1-i/14}));w.add(d);trail.push(d)}
+ const at=u=>{const p=M(u,0),t=M(u+.01,0).sub(p).normalize(),d=new THREE.Vector3(Math.cos(u/2)*Math.cos(u),Math.sin(u/2),Math.cos(u/2)*Math.sin(u)),n=t.clone().cross(d).normalize();return{p:p.addScaledVector(n,.07),t,n}};
+ let ph=0,last=performance.now();
+ g.userData.anim=x=>{const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;ph+=dt*x*.55;const vis=x>.05;ant.visible=vis;
+  const a=at(ph);ant.position.copy(a.p);ant.quaternion.setFromUnitVectors(new THREE.Vector3(1,0,0),a.t);trail.forEach((d,i)=>{d.visible=vis;d.position.copy(at(ph-(i+1)*.09).p)})};
+ return g}
+
+const SZ1={s:['5 cm',45,12,6],m:['8 cm',90,24,4],l:['12 cm',220,70,1]};
+function genSpec(t){const x=t.toLowerCase();
+ if(/seifert|spanning surface|superf[ií]cie de seifert/.test(x)){const m=x.match(/\(\s*2\s*,\s*(\d+)\s*\)/);let n=m?+m[1]:/cinquefoil|5[_ ]?1|solomon/.test(x)?5:/7[_]1/.test(x)?7:3;if(n%2===0)n++;n=Math.min(9,Math.max(3,n));
+  const kn=n===3?'trefoil':n===5?'cinquefoil':`(2,${n}) torus knot`,gn=(n-1)/2;
+  return{t:'Seifert surface',pl:'Seifert surfaces',ex:['Pull the discs apart','Back to the surface'],cam:[[0,2.5,5.6],[0,.05,0]],
+   leg:[['#1f9d55','Surface · 2 discs + '+n+' twisted bands'],['#15181d','Edge = '+kn]],
+   chk:[['Seifert surface of the '+kn,'Maths · knot theory · genus '+gn],['2 discs joined by '+n+' half-twisted bands','Its boundary is exactly one '+kn],PRN],
+   sz:{s:['5 cm',50,12,6],m:['8 cm',110,30,3],l:['12 cm',260,80,1]},sub:'one piece, no supports',x:'Knot name engraved · activity sheet',
+   sheet:`<small>Activity sheet · 20 min · Grade 12</small><h3>A surface with a knot for an edge</h3><ol><li>Run a finger along the edge until you are back where you started. Is it one curve or several?</li><li>Count discs (D) and bands (B). Compute χ = D − B and the genus g = (1 − χ) / 2.</li><li>Colour one side with chalk. Can you reach the other side without crossing the edge?</li></ol>`,
+   mine:{n:'Seifert surface, '+kn,i:'seif',s:'Maths'},build:()=>bSeif(n)}}
+ if(/hydroxylase|p4h|prolyl|collagen|protein|enzyme|enzima|prote[ií]na/.test(x))return{t:'Collagen prolyl 4-hydroxylase',pl:'enzyme models',ex:['Dock a substrate','Release it'],cam:[[-.5,4.6,5.0],[-.3,.35,0]],
+   leg:[['#2e9f43','Enzyme surface'],['#ff6a2b','Iron at the active site'],['#e7e4da','Substrate peptides (Pro-Pro-Gly)'],['#f07a2a','Proline that gets the –OH']],
+   chk:[['Collagen prolyl 4-hydroxylase','Biology · biochemistry · enzyme and substrates'],['Enzyme surface with its binding groove','Plus 6 substrate peptides that fit the groove'],PRN],
+   sz:{s:['6 cm',70,22,4],m:['9 cm',120,40,3],l:['14 cm',330,110,1]},sub:'enzyme + 6 substrates',x:'Groove marked · activity sheet',
+   sheet:`<small>Activity sheet · 20 min · Grade 12</small><h3>How collagen gets strong</h3><ol><li>Fit a substrate into the groove. Which end goes in first?</li><li>The enzyme adds –OH to proline. Why does the collagen triple helix need it?</li><li>The iron needs vitamin C to keep working. What happened to sailors without fresh fruit?</li></ol>`,
+   mine:{n:'Collagen prolyl 4-hydroxylase',i:'prot',s:'Biology'},build:bP4H}
+ const named=[[/monkey saddle/,'x^3-3*x*y^2','Monkey saddle'],[/saddle|hyperbolic paraboloid|sela/,'x^2-y^2','Saddle surface'],[/paraboloid|bowl/,'x^2+y^2','Paraboloid'],[/ripple|wave|onda/,'cos(2r)*exp(-r/3)','Ripple surface'],[/gaussian|bell|gauss/,'exp(-r^2/2)','Gaussian bell'],[/egg ?crate/,'sin(x)*sin(y)','Egg-crate surface']];
+ const zm=t.match(/(?:\bz|f\s*\(\s*x\s*,\s*y\s*\))\s*=\s*([^,;\n]+)/i);let expr=zm?zm[1].replace(/\s+(for|with|in|on|para|pour|em|no|na|à)\b.*$/i,'').trim():null,nm=null;
+ if(!expr){const h=named.find(([r])=>r.test(x));if(h){expr=h[1];nm=h[2]}}else{const h=named.find(([r])=>r.test(x));if(h)nm=h[2]}
+ if(expr){const f=parseF(expr);if(f){const shown=expr.replace(/\*\*/g,'^');
+  return{t:nm||'Surface z = '+shown,pl:'surface models',ex:['Contour layers','Smooth surface'],cam:[[2.6,2.6,3.4],[0,.35,0]],
+   leg:[['#2f6b2a','Low'],['#b8951c','Middle'],['#93391a','High'],['#e9e4d8','Base, −3 ≤ x, y ≤ 3']],
+   chk:[['Surface z = '+shown,'Maths · functions of two variables'],['Drawn for −3 ≤ x, y ≤ 3','Height scaled to 11 cm per 10 cm of base'],PRN],
+   sz:{s:['7 × 7 cm',45,16,6],m:['10 × 10 cm',80,28,4],l:['14 × 14 cm',190,70,1]},sub:'surface on a base',x:'Axes engraved · activity sheet',
+   sheet:`<small>Activity sheet · 15 min · Grade 11</small><h3>Read a surface with your hands</h3><ol><li>Find the highest and lowest points. What are x and y there?</li><li>Slide a ruler along x = 0. Sketch the curve you feel.</li><li>Switch to contour layers: where are the layers closest together? What does that tell you?</li></ol>`,
+   mine:{n:(nm||'Surface z = '+shown).slice(0,40),i:'surf',s:'Maths'},build:()=>bSurf(f)}}}
+ if(/m[oö]bius|moebius/.test(x))return{t:'Möbius strip',pl:'Möbius strips',ex:['Send the ant','Stop the ant'],cam:[[0,2.4,3.9],[0,.6,0]],
+   leg:[['#e8891c','One side, one edge'],['#15181d','The ant walks the whole surface']],
+   chk:[['Möbius strip','Maths · topology · a surface with one side'],['Printed with a walking-path groove','So students can trace the single side'],PRN],
+   sz:{s:['6 cm',35,8,8],m:['9 cm',60,14,6],l:['13 cm',140,35,2]},sub:'one side, one edge',x:'Path engraved · activity sheet',
+   sheet:`<small>Activity sheet · 10 min · Grade 9</small><h3>A strip with one side</h3><ol><li>Follow the path with a pencil without lifting it. How many laps until you are back?</li><li>How many edges does the strip have?</li><li>Make one from paper and cut it along the middle. Predict first!</li></ol>`,
+   mine:{n:'Möbius strip',i:'mob',s:'Maths'},build:bMob}
+ if(/knot|trefoil|cinquefoil|figure[- ]?(8|eight)|trevo/.test(x)){let fn,nmK,cr,col=0x7c6cf0;
+  if(/figure[- ]?(8|eight)/.test(x)){fn=t=>new THREE.Vector3((2+Math.cos(2*t))*Math.cos(3*t)*.5,(2+Math.cos(2*t))*Math.sin(3*t)*.5,Math.sin(4*t)*.5);nmK='Figure-eight knot';cr=4;col=0x3b7dd8}
+  else{const m=x.match(/(\d+)\s*[,/ ]\s*(\d+)/);let p=2,q=3;if(m){p=+m[1];q=+m[2]}else if(/cinquefoil/.test(x)){q=5}else if(!/trefoil/.test(x)){p=3;q=5}
+   p=Math.min(7,Math.max(2,p));q=Math.min(9,Math.max(2,q));if(p===q)q++;if(gcd(p,q)!==1)q++;
+   fn=t=>new THREE.Vector3((2+Math.cos(q*t))*Math.cos(p*t)*.5,(2+Math.cos(q*t))*Math.sin(p*t)*.5,Math.sin(q*t)*.5);cr=Math.min(p*(q-1),q*(p-1));
+   nmK=p===2&&q===3?'Trefoil knot':p===2&&q===5?'Cinquefoil knot':`Torus knot (${p},${q})`}
+  return{t:nmK,pl:'knot models',ex:['Flatten to a diagram','Back to 3D'],cam:[[0,2.9,3.9],[0,.35,0]],
+   leg:[['#'+col.toString(16).padStart(6,'0'),nmK+' · '+cr+' crossings']],
+   chk:[[nmK,'Maths · knot theory · '+cr+' crossings'],['Printed as one closed tube','Flattens into its knot diagram'],PRN],
+   sz:{s:['6 cm',40,8,8],m:['8 cm',90,20,4],l:['12 cm',200,55,1]},sub:'one closed tube',x:'Crossings numbered · activity sheet',
+   sheet:`<small>Activity sheet · 15 min · Grade 10</small><h3>Can you untie it?</h3><ol><li>Draw the knot as seen from above. Count the crossings.</li><li>Colour the arcs with three colours. Does it work?</li><li>Compare with a classmate’s knot: are they the same knot?</li></ol>`,
+   mine:{n:nmK,i:'knot',s:'Maths'},build:()=>bKnot(fn,col)}}
+ const LIBK=[[/heart|cora[cç][aã]o|c[oœ]ur/,'heart'],[/dna|helix|h[eé]lice/,'dna'],[/volcan/,'volc'],[/pyramid|pir[aâ]mide/,'pyr'],[/water|h2o|[aá]gua/,'water'],[/platonic|polyhedr|poliedr|plat[oô]nic/,'solids'],[/\bcell\b|c[eé]lula/,'cell'],[/gear|engrenage|cog/,'gear'],[/bridge|truss|ponte|pont\b/,'bridge'],[/earth|globe|terra/,'earth'],[/contour|relief|terrain|topograph|relevo|curvas de n/,'relief']];
+ const h=LIBK.find(([r])=>r.test(x));return h?{lib:h[1]}:null}
+
+const GENBY={};
+function useGen(spec,t){LES.gen=Object.assign({ph:()=>pcard(t),cls:'10:15',day:'Tomorrow'},spec);GENBY[spec.mine.n]=t;if(W3.X&&W3.X.gen){W3.sc.remove(W3.X.gen);delete W3.X.gen}}
+const DEX=[['seif','Seifert surface of a trefoil knot'],['prot','Collagen prolyl 4-hydroxylase, accompanied by several substrate models'],['surf','z = sin(x)·cos(y)'],['knot','Torus knot (3,5)'],['mob','Möbius strip with an ant that walks on it'],['surf','Saddle surface z = x² − y² for Grade 11']];
+const DSAMPLE='Seifert surface of a trefoil knot, for my Grade 12 topology class';
+$('dEx').innerHTML=DEX.map(([i,s])=>`<button data-s="${esc(s)}"><span>${ic(i,36)}</span>${esc(s)}</button>`).join('');
+$('dEx').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('dT').value=b.dataset.s;$('dMsg').hidden=true;$('dT').focus()}});
+function openDesc(pre){$('dMsg').hidden=true;$('dT').value=pre||'';scr('f-desc')}
+$('qDesc').addEventListener('click',()=>openDesc());
+document.addEventListener('click',e=>{if(e.target.closest('#libDesc'))openDesc($('libQ').value.trim())});
+let dTyping;$('dMic').addEventListener('click',()=>{const m=$('dMic');if(m.classList.contains('on'))return;m.classList.add('on');$('dT').value='';let i=0;clearInterval(dTyping);dTyping=setInterval(()=>{i+=2;$('dT').value=DSAMPLE.slice(0,i);if(i>=DSAMPLE.length){clearInterval(dTyping);m.classList.remove('on')}},40)});
+$('dGo').addEventListener('click',()=>{const t=$('dT').value.trim();if(!t){$('dMsg').textContent='Describe the object first, or pick one of the examples.';$('dMsg').hidden=false;return}
+ const sp=genSpec(t);if(!sp){$('dMsg').innerHTML='The prototype can’t build that one yet. It understands maths surfaces (<b>z = …</b>), knots, Seifert surfaces, the Möbius strip, the enzyme example and every library model. In the full product, the AI designs any object.';$('dMsg').hidden=false;return}
+ if(sp.lib){setLesson(sp.lib);descRead(t,[['Found in the library: '+LES[sp.lib].t,'★ 4.8 · ready-made, adapted to your class'],PRN])}
+ else{useGen(sp,t);setLesson('gen');descRead(t,sp.chk)}});
+function descRead(t,chk){$('pic').innerHTML=pcard(t)+'<div class="beam"></div>';$('f-read').querySelector('.hd h2').textContent='Designing your model';
+ $('chk').innerHTML=[['Your description: understood','“'+t+'”']].concat(chk).map(c=>`<li><i>✓</i><div><b>${esc(c[0])}</b><small>${esc(c[1])}</small></div></li>`).join('');
+ const li=[...$('chk').children];scr('f-read');li.forEach((l,i)=>setTimeout(()=>l.classList.add('on'),400+i*550));setTimeout(()=>{if($('f-read').classList.contains('on'))scr('f-cfg')},400+li.length*550+500)}
+window.__desc=(t)=>{$('dT').value=t;$('dGo').click()};
+
 let REQ=null;const SAMPLE='Make the steep side and the gentle side easy to feel, and mark the highest point.';
 function resetAsk(){REQ=null;$('ask').hidden=true;$('tr').textContent='Tap the mic and describe what you need…';$('tr').classList.add('ph');$('fx').hidden=true;$('mk').hidden=true;$('ab').hidden=false;$('typF').hidden=true;$('typT').value='';$('live').style.animationPlayState='';for(const e of document.querySelectorAll('.cam .hint,.cam .cbot'))e.style.visibility=''}
 $('shut').addEventListener('click',()=>{const f=$('flash');f.classList.remove('go');f.offsetWidth;f.classList.add('go');
@@ -412,7 +747,7 @@ $('mic').addEventListener('click',()=>{const m=$('mic'),w=$('wave'),tr=$('tr');i
 $('typ').addEventListener('click',()=>{$('typF').hidden=false;$('ab').hidden=true;$('tr').textContent='';$('typT').focus()});
 $('typF').addEventListener('submit',e=>{e.preventDefault();const v=$('typT').value.trim()||SAMPLE;$('tr').classList.remove('ph');$('tr').textContent=v;interpret(v)});
 $('mk').addEventListener('click',()=>{const P=REQ&&REQ.P;if(P){if(P.q){qty=P.q;for(const b of $('qty').children)b.setAttribute('aria-pressed',+b.dataset.v===qty)}if(P.s){size=P.s;for(const b of $('size').children)b.setAttribute('aria-pressed',b.dataset.v===size)}}est();sum();readPage()});
-function readPage(){$('pic').innerHTML=LES[LS].ph()+'<div class="beam"></div>';const l=LES[LS];$('chk').innerHTML=(LS==='relief'&&REQ?[['Your request: '+REQ.out.length+' points understood','“'+REQ.t+'”']]:[]).concat(l.chk).map(c=>`<li><i>✓</i><div><b>${esc(c[0])}</b><small>${esc(c[1])}</small></div></li>`).join('');const li=[...$('chk').children];li.forEach(l=>l.classList.remove('on'));scr('f-read');
+function readPage(){$('f-read').querySelector('.hd h2').textContent='Reading your page';$('pic').innerHTML=LES[LS].ph()+'<div class="beam"></div>';const l=LES[LS];$('chk').innerHTML=(LS==='relief'&&REQ?[['Your request: '+REQ.out.length+' points understood','“'+REQ.t+'”']]:[]).concat(l.chk).map(c=>`<li><i>✓</i><div><b>${esc(c[0])}</b><small>${esc(c[1])}</small></div></li>`).join('');const li=[...$('chk').children];li.forEach(l=>l.classList.remove('on'));scr('f-read');
  li.forEach((l,i)=>setTimeout(()=>l.classList.add('on'),400+i*550));setTimeout(()=>{if($('f-read').classList.contains('on'))scr('f-cfg')},400+li.length*550+500)}
 
 let size='m',qty=6;
@@ -458,7 +793,7 @@ function start3d(){if(!window.THREE)return;if(started){apply3d();return}started=
  const slab=new THREE.Mesh(new THREE.BoxGeometry(S,.12,S),new THREE.MeshStandardMaterial({color:0xe9e4d8,roughness:.8}));slab.position.y=-.068;T.add(slab);
  let lastM=-1;const pin=new THREE.Group(),pm=new THREE.MeshStandardMaterial({color:0xe5484d,roughness:.4});pin.add(new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.32,8),new THREE.MeshStandardMaterial({color:0x15181d})));const ball=new THREE.Mesh(new THREE.SphereGeometry(.06,16,12),pm);ball.position.y=.18;pin.add(ball);pin.position.set((.42-.5)*S,0,(.40-.5)*S);T.add(pin);
  const morph=m=>{const K=K0*((typeof REQ!=='undefined'&&REQ&&REQ.P.ex)||1);pin.visible=!!(typeof REQ!=='undefined'&&REQ&&REQ.P.pin);pin.position.y=47*K+.16;if(Math.abs(m-lastM)<.002)return;lastM=m;for(let k=0;k<P.count;k++)P.setY(k,(hs[k]+(ht[k]-hs[k])*m)*K);P.needsUpdate=true;geo.computeVertexNormals()};
- W3={E,T,labs,cam,ctl,morph,reset:()=>{lastM=-1}};
+ W3={E,T,labs,cam,ctl,morph,sc,X:{},reset:()=>{lastM=-1}};
  function sz(){const w=v3.clientWidth,h=v3.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
  const ro=new ResizeObserver(sz);ro.observe(v3);sz();apply3d();
  let last=performance.now();
@@ -466,11 +801,11 @@ function start3d(){if(!window.THREE)return;if(started){apply3d();return}started=
   const w=v3.clientWidth,h=v3.clientHeight;
   if(LS==='earth'){G.forEach((g,i)=>{const a=L[i].up*ex;g.position.set(-a*.62,a*.3,-a*.62)});
    labs.forEach((e,i)=>{const p=G[i].position,v=new THREE.Vector3(-mid(i)+p.x,p.y+.02,p.z).project(cam);e.style.left=(v.x+1)/2*w+'px';e.style.top=(1-v.y)/2*h+'px'})}
-  else morph(ex);
+  else if(LS==='relief')morph(ex);else{const gx=W3.X[LS];if(gx&&gx.userData.anim)gx.userData.anim(ex)}
   ctl.update();r.render(sc,cam);requestAnimationFrame(tick)}
  requestAnimationFrame(tick)}
-function apply3d(){if(!W3.E)return;const e=LS==='earth';W3.E.visible=e;W3.T.visible=!e;W3.labs.forEach(l=>l.style.display=e?'grid':'none');W3.reset();W3.morph(ex);
- if(e){W3.cam.position.set(-3.7,2.7,-3.7);W3.ctl.target.set(-.25,.35,-.25)}else{W3.cam.position.set(0,3.3,3.9);W3.ctl.target.set(0,.15,0)}W3.ctl.autoRotate=true;W3.ctl.update()}
+function apply3d(){if(!W3.E)return;const e=LS==='earth',l=LES[LS];if(l.build&&!W3.X[LS]){W3.X[LS]=l.build();W3.sc.add(W3.X[LS])}for(const k in W3.X)W3.X[k].visible=k===LS;W3.E.visible=e;W3.T.visible=LS==='relief';if(W3.X[LS]&&W3.X[LS].userData.anim)W3.X[LS].userData.anim(ex);W3.labs.forEach(l=>l.style.display=e?'grid':'none');W3.reset();W3.morph(ex);
+ if(l.cam){W3.cam.position.set(...l.cam[0]);W3.ctl.target.set(...l.cam[1])}else if(e){W3.cam.position.set(-3.7,2.7,-3.7);W3.ctl.target.set(-.25,.35,-.25)}else{W3.cam.position.set(0,3.3,3.9);W3.ctl.target.set(0,.15,0)}W3.ctl.autoRotate=true;W3.ctl.update()}
 $('explode').addEventListener('click',e=>{touched=true;tg=tg?0:1;e.currentTarget.setAttribute('aria-pressed',!!tg);e.currentTarget.textContent=LES[LS].ex[tg]});
 setLesson('relief');
 }
